@@ -1,59 +1,156 @@
-<html><head></head><body><h1>Azure DevOps &amp; CI/CD for QA Engineers</h1><h2>Complete Beginner's Guide with Hands-on Demos</h2><p><strong>Author:</strong> Lead QA Engineer</p><p><strong>Audience:</strong> Manual QA, Automation QA, API Test Engineers, SDETs</p><p><strong>Prerequisites:</strong></p><ul><li><p>Basic understanding of Software Testing</p></li><li><p>Basic API Testing knowledge</p></li><li><p>Basic Git knowledge (recommended)</p></li><li><p>Postman installed</p></li><li><p>Azure DevOps account</p></li></ul><hr><h1>Table of Contents</h1><ol><li><p>Introduction</p></li><li><p>What is DevOps?</p></li><li><p>What is CI/CD?</p></li><li><p>What is Azure DevOps?</p></li><li><p>Azure DevOps Services</p></li><li><p>Basic Terminologies</p></li><li><p>QA Responsibilities in Azure DevOps</p></li><li><p>Azure DevOps Workflow</p></li><li><p>Git Basics for QA</p></li><li><p>Azure Pipelines</p></li><li><p>Pipeline Components</p></li><li><p>Postman + Newman Integration</p></li><li><p>Demo 1 – Create Azure DevOps Project</p></li><li><p>Demo 2 – Create Git Repository</p></li><li><p>Demo 3 – Push Postman Collection</p></li><li><p>Demo 4 – Create Azure Pipeline</p></li><li><p>Demo 5 – Execute Newman Collection</p></li><li><p>Demo 6 – Publish Test Reports</p></li><li><p>Best Practices</p></li><li><p>Interview Questions</p></li></ol><hr><h1>1. Introduction</h1><p>DevOps combines <strong>Development</strong>, <strong>Quality Assurance</strong>, and <strong>Operations</strong> to deliver software quickly and reliably. Instead of waiting until the end of development to test an application, QA activities are integrated throughout the development lifecycle using automation and CI/CD pipelines.</p><p>For QA engineers, Azure DevOps provides a single platform to manage requirements, defects, test cases, automation, and deployment validation.</p><hr><h1>2. What is DevOps?</h1><p>DevOps is a culture and set of practices that improve collaboration between Development, QA, and Operations teams.</p><h3>Benefits</h3><ul><li><p>Faster releases</p></li><li><p>Continuous testing</p></li><li><p>Faster bug detection</p></li><li><p>Improved software quality</p></li><li><p>Automated deployments</p></li><li><p>Better collaboration</p></li></ul><hr><h1>3. What is CI/CD?</h1><h3>Continuous Integration (CI)</h3><p>Whenever developers push code to the repository:</p><ul><li><p>Source code is downloaded.</p></li><li><p>The application is built.</p></li><li><p>Automated tests are executed.</p></li><li><p>Reports are generated.</p></li></ul><h3>Continuous Delivery (CD)</h3><p>If the CI process succeeds, the application is automatically deployed to a test environment where QA validates it.</p><h3>Continuous Deployment</h3><p>After all automated checks pass, the application is deployed directly to production without manual approval.</p><hr><h1>4. What is Azure DevOps?</h1><p>Azure DevOps is Microsoft's DevOps platform that provides tools for planning, source control, testing, automation, deployment, and monitoring.</p><p>Main services include:</p><ul><li><p>Azure Boards</p></li><li><p>Azure Repos</p></li><li><p>Azure Pipelines</p></li><li><p>Azure Test Plans</p></li><li><p>Azure Artifacts</p></li></ul><hr><h1>5. Azure DevOps Services</h1><h2>Azure Boards</h2><p>Used for:</p><ul><li><p>Epics</p></li><li><p>Features</p></li><li><p>User Stories</p></li><li><p>Tasks</p></li><li><p>Bugs</p></li><li><p>Sprint Planning</p></li></ul><h3>QA Usage</h3><ul><li><p>Review requirements</p></li><li><p>Manage defects</p></li><li><p>Link test cases</p></li><li><p>Track testing progress</p></li></ul><hr><h2>Azure Repos</h2><p>Git repository for source code and automation assets.</p><h3>QA Usage</h3><ul><li><p>Store Postman collections</p></li><li><p>Store environment files</p></li><li><p>Store automation frameworks</p></li><li><p>Review pull requests</p></li></ul><hr><h2>Azure Pipelines</h2><p>Automates:</p><ul><li><p>Build</p></li><li><p>Test</p></li><li><p>Deploy</p></li></ul><h3>QA Usage</h3><ul><li><p>Run Newman API tests</p></li><li><p>Run Selenium or Playwright tests</p></li><li><p>Publish reports</p></li><li><p>Validate deployments</p></li></ul><hr><h2>Azure Test Plans</h2><p>Supports:</p><ul><li><p>Manual testing</p></li><li><p>Exploratory testing</p></li><li><p>Regression testing</p></li></ul><h3>QA Usage</h3><ul><li><p>Create test cases</p></li><li><p>Execute test suites</p></li><li><p>Capture evidence</p></li><li><p>Link bugs</p></li></ul><hr><h1>6. Basic Azure DevOps Terminologies</h1>
-Term | Meaning
--- | --
-Organization | Top-level Azure DevOps account
-Project | Container for Boards, Repos, Pipelines, and Test Plans
-Team | Group working within a project
-Sprint | Fixed development iteration
-Epic | Large business goal
-Feature | Functional area
-User Story | Business requirement
-Task | Development or QA activity
-Bug | Defect found during testing
-Repository | Git source control location
-Branch | Independent line of development
-Commit | Save code changes
-Pull Request | Request to merge code after review
-Build | Compiled application
-Release | Deployment of a build
-Pipeline | Automated workflow
-Agent | Machine executing the pipeline
-Artifact | Build output
-Stage | Major phase in a pipeline
-Job | Group of tasks
-Task | Individual execution step
-Trigger | Event that starts a pipeline
-YAML | Pipeline configuration file
+<html><head></head><body><h1>Azure DevOps &amp; CI/CD for QA Engineers</h1><h2>Complete Training Guide with Hands-on Demos (Postman + Newman)</h2><p><strong>Author:</strong> Lead QA Engineer</p><p><strong>Audience:</strong> Manual QA • Automation QA • API Test Engineers • SDETs</p><p><strong>Training Duration:</strong> 5–6 Hours</p><hr><h1>Learning Objectives</h1><p>After completing this training, participants will be able to:</p><ul><li><p>Understand DevOps and CI/CD concepts.</p></li><li><p>Navigate Azure DevOps.</p></li><li><p>Understand Azure Boards, Repos, Pipelines, and Test Plans.</p></li><li><p>Integrate Postman collections with Azure Pipelines using Newman.</p></li><li><p>Execute API tests automatically.</p></li><li><p>Publish test reports.</p></li><li><p>Troubleshoot pipeline failures.</p></li><li><p>Understand the QA role in DevOps.</p></li></ul><hr><h1>Table of Contents</h1><ol><li><p>Introduction</p></li><li><p>DevOps Overview</p></li><li><p>CI/CD Fundamentals</p></li><li><p>Azure DevOps Overview</p></li><li><p>Azure DevOps Architecture</p></li><li><p>Azure DevOps Components</p></li><li><p>Important Terminologies</p></li><li><p>Azure Boards</p></li><li><p>Azure Repos</p></li><li><p>Azure Pipelines</p></li><li><p>Azure Test Plans</p></li><li><p>QA Workflow</p></li><li><p>Git Basics</p></li><li><p>Postman + Newman Integration</p></li><li><p>Pipeline Setup</p></li><li><p>Live Demo</p></li><li><p>Best Practices</p></li><li><p>Interview Questions</p></li></ol><hr><h1>Chapter 1 – Introduction</h1><p>Traditionally, testing started only after development was completed. This caused delayed releases and late defect detection.</p><p>Modern software development follows DevOps practices where development, testing, and deployment are integrated into one continuous workflow.</p><p>QA engineers are involved from the beginning of the software lifecycle by creating automated tests, validating deployments, and providing rapid feedback.</p><hr><h1>Chapter 2 – What is DevOps?</h1><p>DevOps is a combination of:</p><p>Development + Operations</p><p>with QA integrated throughout the lifecycle.</p><h3>Benefits</h3><p>✔ Faster Releases</p><p>✔ Continuous Testing</p><p>✔ Automated Deployment</p><p>✔ Reduced Production Issues</p><p>✔ Better Collaboration</p><hr><h2>Diagram 1 – Traditional SDLC vs DevOps</h2><pre><code class="language-text">Traditional SDLC
 
-<hr><h1>7. QA Responsibilities in Azure DevOps</h1><ul><li><p>Review user stories and acceptance criteria.</p></li><li><p>Design and execute test cases.</p></li><li><p>Manage defects.</p></li><li><p>Integrate automated tests into CI pipelines.</p></li><li><p>Validate deployments.</p></li><li><p>Review pipeline logs.</p></li><li><p>Publish test reports.</p></li><li><p>Perform smoke and regression testing.</p></li></ul><hr><h1>8. Azure DevOps Workflow</h1><p>Requirement</p><p>↓</p><p>User Story</p><p>↓</p><p>Development</p><p>↓</p><p>Code Commit</p><p>↓</p><p>Azure Repos</p><p>↓</p><p>CI Pipeline</p><p>↓</p><p>Deploy to QA</p><p>↓</p><p>Smoke Testing</p><p>↓</p><p>Regression Testing</p><p>↓</p><p>UAT</p><p>↓</p><p>Production</p><hr><h1>9. Git Basics for QA</h1><p>Common Git commands:</p><pre><code class="language-bash">git clone &lt;repository-url&gt;
+Requirements
+      ↓
+Development
+      ↓
+Testing
+      ↓
+Deployment
+
+
+DevOps
+
+Requirements
+      ↓
+Development
+      ↓
+Continuous Testing
+      ↓
+Continuous Deployment
+      ↓
+Monitoring
+      ↺
+Continuous Feedback
+</code></pre><p><strong>Suggested Image:</strong> Search for <strong>"DevOps Lifecycle Diagram"</strong> from Microsoft Learn or Azure DevOps documentation.</p><hr><h1>Chapter 3 – CI/CD Fundamentals</h1><h2>Continuous Integration (CI)</h2><p>Every code commit automatically triggers:</p><p>Developer Commit<br>↓<br>Build<br>↓<br>Unit Tests<br>↓<br>API Tests<br>↓<br>Smoke Tests</p><p>CI ensures early defect detection and fast feedback.</p><hr><h2>Continuous Delivery (CD)</h2><p>Once CI passes, the application is automatically deployed to a QA or UAT environment for validation.</p><hr><h2>Continuous Deployment</h2><p>If all quality gates pass, the application is deployed automatically to Production.</p><hr><h2>Diagram 2 – CI/CD Pipeline</h2><pre><code class="language-text">Developer
+
+↓
+
+Azure Repo
+
+↓
+
+Build Pipeline
+
+↓
+
+Deploy QA
+
+↓
+
+Run Newman Tests
+
+↓
+
+Publish Report
+
+↓
+
+Approval
+
+↓
+
+Production
+</code></pre><p><strong>Suggested Image:</strong> Search for <strong>"Azure DevOps CI/CD Pipeline Architecture"</strong>.</p><hr><h1>Chapter 4 – Azure DevOps Overview</h1><p>Azure DevOps consists of five major services:</p><ul><li><p>Azure Boards</p></li><li><p>Azure Repos</p></li><li><p>Azure Pipelines</p></li><li><p>Azure Test Plans</p></li><li><p>Azure Artifacts</p></li></ul><hr><h2>Diagram 3 – Azure DevOps Services</h2><pre><code class="language-text">                Azure DevOps
+
+        ┌──────────────┐
+        │    Boards    │
+        └──────────────┘
+
+        ┌──────────────┐
+        │    Repos     │
+        └──────────────┘
+
+        ┌──────────────┐
+        │  Pipelines   │
+        └──────────────┘
+
+        ┌──────────────┐
+        │ Test Plans   │
+        └──────────────┘
+
+        ┌──────────────┐
+        │  Artifacts   │
+        └──────────────┘
+</code></pre><p><strong>Suggested Screenshot:</strong> Azure DevOps project home page.</p><hr><h1>Chapter 5 – Important Azure DevOps Terminologies</h1>
+Term | Description | QA Example
+-- | -- | --
+Organization | Top-level Azure account | ABC Technologies
+Project | Collection of Boards, Repos, Pipelines | Banking Project
+Sprint | 2–3 week iteration | Sprint 12
+Epic | Large business goal | Payments
+Feature | Functional module | Fund Transfer
+User Story | Business requirement | Login
+Bug | Defect | Login button disabled
+Repository | Git storage | API Automation
+Commit | Save changes | Added collection
+Branch | Separate development line | feature/login
+Pull Request | Merge request | QA review
+Build | Compiled application | Build 1.2.5
+Release | Deployment | QA Release
+Pipeline | Automated workflow | API Pipeline
+Artifact | Generated output | HTML Report
+
+<hr><h1>Chapter 6 – QA Usage of Azure DevOps</h1><p>QA engineers use Azure DevOps for:</p><ul><li><p>Requirement Analysis</p></li><li><p>Sprint Planning</p></li><li><p>Test Case Management</p></li><li><p>Bug Tracking</p></li><li><p>Automation Execution</p></li><li><p>API Testing</p></li><li><p>Smoke Testing</p></li><li><p>Regression Testing</p></li><li><p>Release Validation</p></li><li><p>Pipeline Monitoring</p></li><li><p>Report Analysis</p></li></ul><hr><h1>Chapter 7 – Azure Boards</h1><p>QA Activities:</p><ul><li><p>Review User Stories</p></li><li><p>Verify Acceptance Criteria</p></li><li><p>Estimate Testing</p></li><li><p>Create Test Cases</p></li><li><p>Raise Bugs</p></li><li><p>Link Defects</p></li></ul><p><strong>Suggested Screenshot:</strong> Azure Boards → Backlog view.</p><hr><h1>Chapter 8 – Azure Repos</h1><p>Repository Structure</p><pre><code class="language-text">APIAutomation
+
+collections
+
+environments
+
+reports
+
+azure-pipelines.yml
+</code></pre><p><strong>Suggested Screenshot:</strong> Azure Repos file explorer.</p><hr><h1>Chapter 9 – Azure Pipelines</h1><p>Pipeline Flow</p><pre><code class="language-text">Developer Push
+
+↓
+
+Azure Repo
+
+↓
+
+Install Node.js
+
+↓
+
+Install Newman
+
+↓
+
+Run Collection
+
+↓
+
+Generate Reports
+
+↓
+
+Publish Results
+</code></pre><p><strong>Suggested Screenshot:</strong> Azure Pipeline execution summary.</p><hr><h1>Chapter 10 – Azure Test Plans</h1><p>QA can:</p><ul><li><p>Create Test Plans</p></li><li><p>Create Test Suites</p></li><li><p>Execute Manual Tests</p></li><li><p>Record Results</p></li><li><p>Capture Screenshots</p></li><li><p>Raise Bugs</p></li></ul><p><strong>Suggested Screenshot:</strong> Azure Test Plans execution page.</p><hr><h1>Chapter 11 – Git Commands Every QA Should Know</h1><pre><code class="language-bash">git clone &lt;repo-url&gt;
+
 git status
+
 git add .
-git commit -m "Added API automation"
+
+git commit -m "Added Postman Collection"
+
 git push origin main
+
 git pull origin main
-</code></pre><hr><h1>10. Azure Pipelines</h1><p>A pipeline automates repetitive tasks.</p><p>Typical QA pipeline:</p><p>Developer Commit</p><p>↓</p><p>Checkout Code</p><p>↓</p><p>Install Node.js</p><p>↓</p><p>Install Newman</p><p>↓</p><p>Run API Tests</p><p>↓</p><p>Generate Reports</p><p>↓</p><p>Publish Reports</p><hr><h1>11. Pipeline Components</h1><p><strong>Trigger:</strong> Starts the pipeline automatically.</p><p><strong>Stage:</strong> Build, Test, Deploy.</p><p><strong>Job:</strong> Collection of tasks.</p><p><strong>Task:</strong> Individual step such as installing Node.js.</p><p><strong>Agent:</strong> Executes the pipeline.</p><p><strong>Artifact:</strong> HTML reports, JUnit XML, logs, etc.</p><hr><h1>12. Postman + Newman Integration</h1><p>Repository structure:</p><pre><code class="language-text">api-automation/
-├── collections/
-│   └── UserAPI.postman_collection.json
-├── environments/
-│   └── QA.postman_environment.json
-├── reports/
-└── azure-pipelines.yml
-</code></pre><hr><h1>Demo 1 – Create an Azure DevOps Project</h1><p>Objective:<br>Create a project for API automation.</p><p>Steps:</p><ol><li><p>Sign in to Azure DevOps.</p></li><li><p>Create a new Organization (if required).</p></li><li><p>Click <strong>New Project</strong>.</p></li><li><p>Enter the project name: <code inline="">API Automation Demo</code>.</p></li><li><p>Select <strong>Private</strong> visibility.</p></li><li><p>Click <strong>Create</strong>.</p></li></ol><p>Expected Result:<br>A new Azure DevOps project is ready with Boards, Repos, Pipelines, and Test Plans.</p><hr><h1>Demo 2 – Create a Git Repository</h1><p>Objective:<br>Store Postman assets in Azure Repos.</p><p>Steps:</p><ol><li><p>Open <strong>Repos</strong>.</p></li><li><p>Initialize the repository with a README.</p></li><li><p>Clone the repository locally:</p><pre><code class="language-bash">git clone &lt;repository-url&gt;
-</code></pre></li><li><p>Create folders:</p><ul><li><p>collections</p></li><li><p>environments</p></li><li><p>reports</p></li></ul></li></ol><p>Expected Result:<br>Repository structure is ready for API automation.</p><hr><h1>Demo 3 – Push a Postman Collection</h1><p>Objective:<br>Version-control Postman collections.</p><p>Steps:</p><ol><li><p>Export the Postman collection (<code inline="">UserAPI.postman_collection.json</code>).</p></li><li><p>Export the QA environment (<code inline="">QA.postman_environment.json</code>).</p></li><li><p>Copy both files into the repository.</p></li><li><p>Commit and push:</p></li></ol><pre><code class="language-bash">git add .
-git commit -m "Added Postman collection and environment"
-git push origin main
-</code></pre><p>Expected Result:<br>The collection and environment files are visible in Azure Repos.</p><hr><h1>Demo 4 – Create an Azure Pipeline</h1><p>Objective:<br>Create a pipeline that runs Newman automatically.</p><p>Steps:</p><ol><li><p>Open <strong>Pipelines</strong>.</p></li><li><p>Click <strong>New Pipeline</strong>.</p></li><li><p>Select <strong>Azure Repos Git</strong>.</p></li><li><p>Select the repository.</p></li><li><p>Choose <strong>Existing Azure Pipelines YAML file</strong>.</p></li><li><p>Select <code inline="">azure-pipelines.yml</code>.</p></li><li><p>Save and run the pipeline.</p></li></ol><p>Expected Result:<br>The pipeline starts automatically and checks out the repository.</p><hr><h1>Demo 5 – Execute Newman Tests</h1><p>Sample pipeline steps:</p><ol><li><p>Install Node.js.</p></li><li><p>Install Newman.</p></li><li><p>Install the HTML Extra reporter.</p></li><li><p>Run the Postman collection.</p></li><li><p>Generate JUnit and HTML reports.</p></li></ol><p>Example Newman command:</p><pre><code class="language-bash">newman run collections/UserAPI.postman_collection.json \
+</code></pre><hr><h1>Chapter 12 – Demo 1: Create Azure DevOps Project</h1><p>Objective:</p><p>Create a project named <strong>API Automation Demo</strong>.</p><p>Steps:</p><ol><li><p>Sign in to Azure DevOps.</p></li><li><p>Create a new project.</p></li><li><p>Open Boards, Repos, Pipelines, and Test Plans.</p></li></ol><p>Expected Result:</p><p>Project created successfully.</p><hr><h1>Chapter 13 – Demo 2: Push Postman Collection</h1><p>Use the public API:<br><a href="https://reqres.in/">https://reqres.in/</a></p><p>Create APIs for:</p><ul><li><p>Login</p></li><li><p>Get Users</p></li><li><p>Create User</p></li><li><p>Delete User</p></li></ul><p>Export:</p><ul><li><p>Collection</p></li><li><p>Environment</p></li></ul><p>Push them into Azure Repos using Git.</p><p>Expected Result:</p><p>Files are version-controlled.</p><hr><h1>Chapter 14 – Demo 3: Create Azure Pipeline</h1><p>Steps:</p><ol><li><p>Open Pipelines.</p></li><li><p>Click <strong>New Pipeline</strong>.</p></li><li><p>Select Azure Repos Git.</p></li><li><p>Select repository.</p></li><li><p>Choose <strong>Existing YAML</strong>.</p></li><li><p>Run the pipeline.</p></li></ol><p>Expected Result:</p><p>Pipeline starts automatically.</p><hr><h1>Chapter 15 – Demo 4: Execute Newman Tests</h1><p>Install Newman:</p><pre><code class="language-bash">npm install -g newman
+npm install -g newman-reporter-htmlextra
+</code></pre><p>Run the collection:</p><pre><code class="language-bash">newman run collections/UserAPI.postman_collection.json \
 -e environments/QA.postman_environment.json \
 -r cli,junit,htmlextra \
 --reporter-junit-export reports/results.xml \
 --reporter-htmlextra-export reports/NewmanReport.html
-</code></pre><p>Expected Result:<br>API tests execute successfully and reports are generated.</p><hr><h1>Demo 6 – Publish Test Reports</h1><p>Pipeline tasks:</p><ul><li><p>Publish JUnit XML results.</p></li><li><p>Publish HTML report as a build artifact.</p></li></ul><p>Expected Result:</p><ul><li><p>Test summary appears in Azure DevOps.</p></li><li><p>Failed tests are highlighted.</p></li><li><p>HTML report is downloadable from pipeline artifacts.</p></li></ul><hr><h1>Sample Azure Pipeline (YAML)</h1><pre><code class="language-yaml">trigger:
+</code></pre><p>Expected Result:</p><ul><li><p>Tests pass.</p></li><li><p>HTML report is generated.</p></li><li><p>JUnit XML is generated.</p></li></ul><hr><h1>Chapter 16 – Azure Pipeline YAML</h1><pre><code class="language-yaml">trigger:
 - main
 
 pool:
   vmImage: ubuntu-latest
 
 steps:
+
 - task: NodeTool@0
   inputs:
     versionSpec: '18.x'
@@ -72,11 +169,11 @@ steps:
 
 - task: PublishTestResults@2
   inputs:
-    testResultsFormat: 'JUnit'
-    testResultsFiles: 'reports/results.xml'
+    testResultsFormat: JUnit
+    testResultsFiles: reports/results.xml
 
 - task: PublishBuildArtifacts@1
   inputs:
-    PathtoPublish: 'reports'
-    ArtifactName: 'API-Test-Reports'
-</code></pre><hr><h1>Best Practices</h1><ul><li><p>Store Postman collections in Git.</p></li><li><p>Use environment variables instead of hard-coded values.</p></li><li><p>Secure secrets using Azure Pipeline variables or variable groups.</p></li><li><p>Execute smoke tests on every commit.</p></li><li><p>Schedule nightly regression pipelines.</p></li><li><p>Publish reports after every execution.</p></li><li><p>Review pipeline logs before reporting defects.</p></li><li><p>Keep collections modular and reusable.</p></li></ul><hr><h1>Common Interview Questions</h1><ol><li><p>What is Azure DevOps?</p></li><li><p>Explain the difference between CI and CD.</p></li><li><p>What are Azure Boards and Azure Repos?</p></li><li><p>What is Newman and why is it used?</p></li><li><p>How do you integrate Postman with Azure Pipelines?</p></li><li><p>What is a pipeline trigger?</p></li><li><p>What is YAML?</p></li><li><p>What are pipeline stages, jobs, and tasks?</p></li><li><p>How do you publish test results in Azure DevOps?</p></li><li><p>How do you troubleshoot a failed pipeline?</p></li></ol><hr><h1>Summary</h1><p>Azure DevOps enables QA teams to integrate testing into the software delivery lifecycle through automation, collaboration, and continuous feedback. By combining Azure Repos, Azure Pipelines, Postman, and Newman, API tests can be executed automatically on every code change, providing fast feedback and improving release quality. Understanding Azure DevOps fundamentals, Git, YAML pipelines, and automated reporting is an essential skill for modern QA engineers working in Agile and DevOps environments.</p></body></html>
+    PathtoPublish: reports
+    ArtifactName: API-Reports
+</code></pre><hr><h1>Chapter 17 – Demo 5: Review Pipeline Results</h1><p>Verify:</p><ul><li><p>Build Success</p></li><li><p>Total Tests</p></li><li><p>Passed Tests</p></li><li><p>Failed Tests</p></li><li><p>HTML Report</p></li><li><p>Pipeline Logs</p></li></ul><p>Discuss common failures:</p><ul><li><p>Invalid environment variables</p></li><li><p>Authentication failures</p></li><li><p>Collection path issues</p></li><li><p>Missing dependencies</p></li></ul><hr><h1>Chapter 18 – Best Practices</h1><ul><li><p>Keep Postman collections modular.</p></li><li><p>Store environment-specific values securely using Azure Pipeline variables.</p></li><li><p>Execute smoke tests on every commit.</p></li><li><p>Schedule nightly regression runs.</p></li><li><p>Publish HTML and JUnit reports after every execution.</p></li><li><p>Review pipeline logs before reporting defects.</p></li><li><p>Link bugs and test cases to user stories.</p></li></ul><hr><h1>Chapter 19 – Interview Questions</h1><ol><li><p>What is DevOps?</p></li><li><p>Explain CI and CD.</p></li><li><p>What is Azure DevOps?</p></li><li><p>Explain Azure Boards, Repos, Pipelines, and Test Plans.</p></li><li><p>What is Newman?</p></li><li><p>Why use Newman instead of Postman in CI/CD?</p></li><li><p>Explain YAML.</p></li><li><p>What are pipeline stages, jobs, and tasks?</p></li><li><p>How do you publish test results?</p></li><li><p>How do you troubleshoot a failed pipeline?</p></li></ol><hr><h1>Summary</h1><p>Azure DevOps enables QA teams to participate throughout the software delivery lifecycle by combining planning, source control, testing, and deployment automation. Integrating Postman collections with Newman in Azure Pipelines allows API tests to run automatically for every code change, providing rapid feedback and improving software quality. Mastering Azure Boards, Repos, Pipelines, Test Plans, Git, YAML, and automated reporting equips QA engineers to contribute effectively in Agile and DevOps environments.</p></body></html>
